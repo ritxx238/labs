@@ -48,7 +48,7 @@ if (productToUpdate != null)
 Console.WriteLine("\n4. удаление категории и всех её продуктов");
 var catToDelete = db.Categories
     .Include(c => c.Products)
-    .FirstOrDefault(c => c.Name == "Книги");
+    .FirstOrDefault(c => c.Name == "книги");
 
 if (catToDelete != null)
 {
