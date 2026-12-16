@@ -36,7 +36,11 @@ namespace Lab7_ORM
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseNpgsql("Host=localhost;Database=mydb;Username=postgres;Password=password");
+            string? connection = Environment.GetEnvironmentVariable("LAB7_CONNECTION");
+            if (string.IsNullOrWhiteSpace(connection))
+                throw new InvalidOperationException("Задайте LAB7_CONNECTION для отдельной учебной базы PostgreSQL.");
+
+            optionsBuilder.UseNpgsql(connection);
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
