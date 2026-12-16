@@ -13,7 +13,9 @@ namespace Lab3_Patterns
     {
         public void Log(string message)
         {
-            Console.WriteLine("Logging to file: " + message);
+            string path = Path.Combine(AppContext.BaseDirectory, "lab3.log");
+            File.AppendAllText(path, message + Environment.NewLine);
+            Console.WriteLine($"Запись добавлена в {path}");
         }
     }
 
@@ -25,7 +27,7 @@ namespace Lab3_Patterns
         }
     }
 
-    // Абстрактная фабрика
+    // Создатель объявляет фабричный метод CreateLogger.
     public abstract class LoggerFactory
     {
         public abstract ILogger CreateLogger();
