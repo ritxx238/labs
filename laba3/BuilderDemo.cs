@@ -5,9 +5,9 @@ namespace Lab3_Patterns
     // Продукт
     public class Pizza
     {
-        public string Dough { get; set; }
-        public string Sauce { get; set; }
-        public string Topping { get; set; }
+        public string Dough { get; set; } = string.Empty;
+        public string Sauce { get; set; } = string.Empty;
+        public string Topping { get; set; } = string.Empty;
 
         public override string ToString()
         {
@@ -33,7 +33,12 @@ namespace Lab3_Patterns
         public void BuildSauce() => pizza.Sauce = "mild";
         public void BuildTopping() => pizza.Topping = "ham+pineapple";
 
-        public Pizza GetResult() => pizza;
+        public Pizza GetResult()
+        {
+            Pizza result = pizza;
+            pizza = new Pizza();
+            return result;
+        }
     }
 
     // Директор

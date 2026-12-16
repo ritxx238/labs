@@ -14,7 +14,6 @@ namespace Lab3_Patterns
             BuilderDemo.Run();
 
             Console.WriteLine();
-            Console.ReadKey();
         }
     }
 }

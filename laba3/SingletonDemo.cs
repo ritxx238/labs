@@ -4,7 +4,7 @@ namespace Lab3_Patterns
 {
     public class Singleton
     {
-        private static Singleton instance;
+        private static readonly Singleton instance = new Singleton();
 
         private Singleton()
         {
@@ -12,10 +12,6 @@ namespace Lab3_Patterns
 
         public static Singleton GetInstance()
         {
-            if (instance == null)
-            {
-                instance = new Singleton();
-            }
             return instance;
         }
 
