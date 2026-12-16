@@ -28,7 +28,7 @@ if (catFromDb != null)
 }
 
 Console.WriteLine("\n3. обновление категории у продукта");
-var productToUpdate = db.Products.FirstOrDefault(p => p.Name == "кукла");
+var productToUpdate = db.Products.FirstOrDefault(p => p.Id == toy1.Id);
 if (productToUpdate != null)
 {
     var newCat = new Category { Name = "детские товары" };
@@ -42,7 +42,7 @@ if (productToUpdate != null)
 Console.WriteLine("\n4. удаление категории и всех её продуктов");
 var catToDelete = db.Categories
     .Include(c => c.Products)
-    .FirstOrDefault(c => c.Name == "книги");
+    .FirstOrDefault(c => c.Id == books.Id);
 
 if (catToDelete != null)
 {
