@@ -3,24 +3,23 @@
 namespace Lab5_Patterns
 {
     // прокси
-    // защищенный доступ к кабинету
     public interface IAccount
     {
         void OpenCabinet();
     }
 
-    public class RealAccount : IAccount
-    {
-        public void OpenCabinet()
-        {
-            Console.WriteLine("личный кабинет открыт. показываем данные пользователя.");
-        }
-    }
-
     public class AccountProxy : IAccount
     {
-        private RealAccount _realAccount;
-        private bool _isAdmin;
+        private class RealAccount : IAccount
+        {
+            public void OpenCabinet()
+            {
+                Console.WriteLine("личный кабинет открыт. показываем данные пользователя.");
+            }
+        }
+
+        private readonly RealAccount _realAccount;
+        private readonly bool _isAdmin;
 
         public AccountProxy(bool isAdmin)
         {
@@ -31,18 +30,13 @@ namespace Lab5_Patterns
         public void OpenCabinet()
         {
             if (_isAdmin)
-            {
                 _realAccount.OpenCabinet();
-            }
             else
-            {
                 Console.WriteLine("доступ запрещен. Вы не администратор.");
-            }
         }
     }
 
     // адаптер
-
     public class OldUsbFlash
     {
         public void ConnectUsbA()
@@ -72,15 +66,17 @@ namespace Lab5_Patterns
     }
 
     // мост
-    // устройства и пульты управления
     public interface IDevice
     {
+        int Volume { get; }
         void TurnOn();
         void SetVolume(int level);
     }
 
     public class TV : IDevice
     {
+        public int Volume { get; private set; }
+
         public void TurnOn()
         {
             Console.WriteLine("телевизор включен.");
@@ -88,12 +84,15 @@ namespace Lab5_Patterns
 
         public void SetVolume(int level)
         {
-            Console.WriteLine("громкость телевизора: " + level);
+            Volume = Math.Clamp(level, 0, 100);
+            Console.WriteLine("громкость телевизора: " + Volume);
         }
     }
 
     public class Radio : IDevice
     {
+        public int Volume { get; private set; }
+
         public void TurnOn()
         {
             Console.WriteLine("радио включено.");
@@ -101,7 +100,8 @@ namespace Lab5_Patterns
 
         public void SetVolume(int level)
         {
-            Console.WriteLine("громкость радио: " + level);
+            Volume = Math.Clamp(level, 0, 100);
+            Console.WriteLine("громкость радио: " + Volume);
         }
     }
 
@@ -140,46 +140,39 @@ namespace Lab5_Patterns
 
         public void VolumeUp()
         {
-            _device.SetVolume(10);
+            _device.SetVolume(_device.Volume + 10);
         }
     }
 
-    // точка входа
     internal class Program
     {
         static void Main(string[] args)
         {
             Console.WriteLine("Лабораторная работа 5\n");
 
-            // 1 прокси
             Console.WriteLine("прокси");
             IAccount guest = new AccountProxy(false);
             IAccount admin = new AccountProxy(true);
-
             guest.OpenCabinet();
             admin.OpenCabinet();
             Console.WriteLine();
 
-            // 2 адаптер
             Console.WriteLine("адаптер");
             OldUsbFlash flash = new OldUsbFlash();
             IUsbC adapter = new UsbAdapter(flash);
             adapter.ConnectUsbC();
             Console.WriteLine();
 
-            // 3 мост
             Console.WriteLine("мост");
-            IDevice tv = new TV();
-            IDevice radio = new Radio();
-
-            RemoteControl basicTv = new BasicRemote(tv);
-            RemoteControl advancedRadio = new AdvancedRemote(radio);
-
-            basicTv.PowerOn();
-            advancedRadio.PowerOn();
-
-            // проверка
-            ((AdvancedRemote)advancedRadio).VolumeUp();
+            foreach (IDevice device in new IDevice[] { new TV(), new Radio() })
+            {
+                var basic = new BasicRemote(device);
+                var advanced = new AdvancedRemote(device);
+                basic.PowerOn();
+                advanced.PowerOn();
+                advanced.VolumeUp();
+                advanced.VolumeUp();
+            }
 
             Console.WriteLine();
         }
