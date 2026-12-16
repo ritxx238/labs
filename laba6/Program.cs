@@ -10,12 +10,9 @@ namespace Lab6_Tests
 
     public class BankAccount
     {
-        private readonly INotificationService _notificationService;
-
-        public string AccountNumber { get; private set; }
-        public float Balance { get; private set; }
-
-        public BankAccount(string accountNumber, float balance = 0, INotificationService notificationService = null)
+        private readonly INotificationService? _notificationService;
+...
+        public BankAccount(string accountNumber, float balance = 0, INotificationService? notificationService = null)
         {
             if (balance < 0)
                 throw new ArgumentException("начальный баланс не может быть отрицательным.");
