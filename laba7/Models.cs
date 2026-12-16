@@ -36,7 +36,7 @@ namespace Lab7_ORM
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseNpgsql("Host=localhost;Database=mydb;Username=postgres;Password=Rita+215");
+            optionsBuilder.UseNpgsql("Host=localhost;Database=mydb;Username=postgres;Password=password");
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
